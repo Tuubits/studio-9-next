@@ -1,0 +1,227 @@
+/* The Wedding Artist page, styled after the printed flyer. */
+.page {
+  --navy: #0d4470;
+  --teal: #12b0c0; /* the flyer's teal: decoration only, too light for text */
+  --teal-text: #0a7c8b;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 2rem;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Faded flowers behind everything, as on the flyer. */
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/wedding-artist/flowers-background.webp') center top / min(1400px, 180vw) auto repeat-y;
+  opacity: 0.16;
+  /* Fade the sides so the painting's horizon line doesn't run across the page. */
+  mask-image: linear-gradient(to right, transparent 5%, #000 40%, #000 60%, transparent 95%);
+}
+
+.page main,
+.nav {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.page main > * + * {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.page h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.page ul {
+  padding-left: 1.4rem;
+  list-style: disc;
+  font-size: clamp(1.175rem, 1.8vw, 1.3rem);
+}
+
+.page li + li {
+  margin-top: 0.6rem;
+}
+
+.page li::marker {
+  color: var(--teal);
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.nav a:hover,
+.details a:hover,
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero,
+.options {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.offer {
+  max-width: 22rem;
+  margin-inline: auto;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  text-align: center;
+}
+
+.offer strong {
+  color: var(--teal-text);
+  font-size: 1.12em;
+  font-weight: 900;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.options {
+  font-size: 1.125rem;
+}
+
+.options p {
+  margin-top: 1.5rem;
+}
+
+.note {
+  color: var(--teal-text);
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 6px 24px rgb(70 60 150 / 0.3);
+}
+
+.reasons {
+  display: flow-root;
+  margin-bottom: 2.5rem;
+}
+
+.spots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Multiply lets the white paper of each painting disappear into the page. */
+.spots img {
+  width: 32%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.about {
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  scroll-margin-top: 2rem;
+}
+
+.about h2,
+.contact,
+.footer {
+  text-align: center;
+}
+
+.contact {
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+}
+
+.button {
+  display: inline-block;
+  margin: 1.25rem 0;
+  padding: 0.7rem 2.2rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.button:hover {
+  background: var(--teal-text);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+
+.footer {
+  margin-top: 4rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1.9fr 1fr;
+  }
+
+  .options {
+    grid-template-columns: 2fr 3fr;
+    gap: 3rem;
+  }
+
+  /* As on the flyer: bouquet and cake side by side, the rose below, and the
+     list wrapping along their outline so its lines lengthen on the way down. */
+  .spots {
+    position: relative;
+    display: block;
+    float: right;
+    width: 47%;
+    aspect-ratio: 1;
+    margin: -3.5rem 0 0;
+    shape-outside: polygon(0 0, 100% 0, 100% 92%, 69% 92%, 65% 66%, 50% 60%, 44% 55%, 0 55%);
+    shape-margin: 0.75rem;
+  }
+
+  .spots img {
+    position: absolute;
+  }
+
+  .spots img:nth-child(1) {
+    top: 11%;
+    left: 0;
+    width: 47%;
+  }
+
+  .spots img:nth-child(2) {
+    top: 0;
+    right: 0;
+    width: 57%;
+  }
+
+  .spots img:nth-child(3) {
+    top: 67%;
+    right: 2%;
+    width: 32%;
+  }
+}

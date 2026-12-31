@@ -139,7 +139,7 @@ export function googleFeed(rows: FeedRow[], siteUrl: string) {
 
 // Every public page: the cart is left out (it is noindex).
 export function sitemapPaths({ products }: Catalog) {
-  return ['/', '/games', '/golden-era-gaming', '/golden-era-gaming/mystery', '/shipping-returns', ...products.map((p) => p.path)];
+  return ['/', '/games', '/golden-era-gaming', '/golden-era-gaming/mystery', '/shipping-returns', '/theweddingartist', ...products.map((p) => p.path)];
 }
 
 export function sitemap(catalog: Catalog, siteUrl: string) {
